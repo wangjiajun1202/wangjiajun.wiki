@@ -44,8 +44,8 @@ val stream2 = spark.readStream.format("delta").load("/tmp/delta-table").writeStr
 
 
 
-### 针对元数据的操作：
-Add columns:   
+##  针对元数据的操作：
+### Add columns:   
    write or writeStream have .option("mergeSchema", "true")
 The added columns are appended to the end of the struct they are present in. Case is preserved when appending a new column.
 
