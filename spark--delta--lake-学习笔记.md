@@ -17,26 +17,27 @@ Scala
 val data = spark.range(0, 5)
 data.write.format("delta").save("/tmp/delta-table")
 
-Update the table data
-val data = spark.range(5, 10)
+Update the table data           
+val data = spark.range(5, 10)              
 data.write.format("delta").mode("overwrite").save("/tmp/delta-table")
 
-Read data
-Scala
-val df = spark.read.format("delta").load("/tmp/delta-table")
-df.show()
+Read data       
+Scala                  
+val df = spark.read.format("delta").load("/tmp/delta-table")      
+df.show()             
 You should see only the values 5-9 you have added because you overwrote the previous data.
 
-Read older versions of data using Time Travel
-val df = spark.read.format("delta").option("versionAsOf", 0).load("/tmp/delta-table")
+Read older versions of data using Time Travel              
+val df = spark.read.format("delta").option("versionAsOf", 0).load("/tmp/delta-table")            
 df.show()
-You should see the first set of data, from before you overwrote it! 
+You should see the first set of data, from before you overwrote it!         
 
-Write a stream of data to a table
-ou can also write to a Delta Lake table using Structured Streaming,By default, streams run in append mode, which adds new records to the table:
+Write a stream of data to a table           
+ou can also write to a Delta Lake table using Structured Streaming,By default, streams run in append mode, which adds new records to the table:                   
 val streamingDf = spark.readStream.format("rate").load()
 val stream = streamingDf.select($"value" as "id").writeStream.format("delta").option("checkpointLocation", "/tmp/checkpoint").start("/tmp/delta-table")
 
-Read a stream of changes from a table
+Read a stream of changes from a table             
 While the stream is writing to the Delta Lake table, you can also read from that table as streaming source. For example, you can start another streaming query that prints all the changes made to the Delta Lake table.
+
 val stream2 = spark.readStream.format("delta").load("/tmp/delta-table").writeStream.format("console").start()
