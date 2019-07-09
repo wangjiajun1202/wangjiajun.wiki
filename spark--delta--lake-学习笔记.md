@@ -13,6 +13,7 @@ Delta Lake is cross compiled with Scala versions 2.11 and 2.12;
 </dependency>
 
 Create a table
+
 Scala
 val data = spark.range(0, 5)
 data.write.format("delta").save("/tmp/delta-table")
