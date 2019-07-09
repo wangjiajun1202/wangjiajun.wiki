@@ -44,19 +44,19 @@ val stream2 = spark.readStream.format("delta").load("/tmp/delta-table").writeStr
 
 
 
-针对元数据的操作：
+### 针对元数据的操作：
 Add columns:   
-###  write or writeStream have .option("mergeSchema", "true")
+#   write or writeStream have .option("mergeSchema", "true")
 The added columns are appended to the end of the struct they are present in. Case is preserved when appending a new column.
 
-Replace table schema   
-### df.write.option("overwriteSchema", "true")
+### Replace table schema   
+#  df.write.option("overwriteSchema", "true")
 采用覆盖模式写入（overwrite）不能覆盖元数据，若想覆盖元数据需加入以上参数。
 By default, overwriting the data in a table does not overwrite the schema. When overwriting a table using mode("overwrite") without replaceWhere, you may still want to override the schema of the data being written. You can choose to replace the schema and partitioning of the table by setting:
 
-NullType columns  
-### Columns that are NullType are dropped from the DataFrame when writing into Delta (because Parquet doesn’t support NullType), but are still stored in the schema. When a different data type is received for that column, Delta Lake merges the schema to the new data type. If we receive a NullType for an existing column, we will keep the old schema, and drop the new column during the write.
-### NullType in streaming is not supported. Since you must set schemas when using streaming this should be very rare. NullType is also not accepted for complex types such as ArrayType and MapType.
+### NullType columns  
+Columns that are NullType are dropped from the DataFrame when writing into Delta (because Parquet doesn’t support NullType), but are still stored in the schema. When a different data type is received for that column, Delta Lake merges the schema to the new data type. If we receive a NullType for an existing column, we will keep the old schema, and drop the new column during the write.
+ NullType in streaming is not supported. Since you must set schemas when using streaming this should be very rare. NullType is also not accepted for complex types such as ArrayType and MapType.
 
 Configuration for HDFS
 ### 读取hadoop分布式文件系统,需制定参数：
